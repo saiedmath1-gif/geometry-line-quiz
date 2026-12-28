@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="اختبار إلكتروني تفاعلي في الهندسة الفراغية - معادلة المستقيم في الفراغ (صفحة ١٤٦) مع تصحيح تلقائي وحلول نموذجية." />
+  <title>اختبار إلكتروني: معادلة المستقيم في الفراغ</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dfe5f0;
+      --border-subtle: #eaeef5;
+      --text: #0f172a;
+      --text-muted: #55627a;
+      --placeholder: #8a96ad;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-fg: #ffffff;
+      --primary-soft: #e8f0fe;
+      --secondary: #eef2f9;
+      --secondary-fg: #1e293b;
+      --success: #15803d;
+      --success-soft: #e9f8ee;
+      --error: #dc2626;
+      --error-soft: #fdecec;
+      --warning: #b45309;
+      --warning-soft: #fff7e6;
+      --link: #1d4ed8;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c31;
+        --surface-alt: #0f172a;
+        --border: #26334d;
+        --border-subtle: #1e293b;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-fg: #ffffff;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --secondary: #1e293b;
+        --secondary-fg: #e2e8f0;
+        --success: #22c55e;
+        --success-soft: rgba(34, 197, 94, 0.15);
+        --error: #ef4444;
+        --error-soft: rgba(239, 68, 68, 0.15);
+        --warning: #f59e0b;
+        --warning-soft: rgba(245, 158, 11, 0.14);
+        --link: #60a5fa;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Noto Sans Arabic", "Cairo", "Tajawal", "Tahoma", "Arial", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 24px 20px 40px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-pair {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      min-width: 80px;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .stat-pill .label {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .stat-pill .val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .controls-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .name-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 220px;
+      max-width: 310px;
+    }
+
+    .name-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .name-field input {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .name-field input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .name-field input:focus {
+      border-color: var(--primary);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    @media (max-width: 639px) {
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-alt);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .controls-group.collapsed-mobile {
+        display: none;
+      }
+      .controls-group {
+        width: 100%;
+      }
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 11px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+
+    .banner {
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Navigator */
+    .nav-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .nav-chip.answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-chip.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .nav-chip.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .nav-chip.current {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Questions */
+    #questions-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .question-card {
+        padding: 22px 24px;
+      }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .q-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .q-title {
+        font-size: 1.12rem;
+      }
+    }
+
+    .q-note {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .q-status {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .q-status.correct {
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .q-status.wrong {
+      color: var(--error);
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .q-status.skipped {
+      color: var(--warning);
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .option-card {
+      width: 100%;
+      min-height: 62px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      cursor: pointer;
+      overflow-x: auto;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .option-card:not([disabled]):hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+
+    .option-card.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .option-card.is-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      box-shadow: 0 0 0 1px var(--success);
+    }
+
+    .option-card.is-wrong {
+      border-color: var(--error);
+      background: var(--error-soft);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card.is-selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-card.is-correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-card.is-wrong .opt-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: #ffffff;
+    }
+
+    .opt-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .opt-content {
+        justify-content: flex-start;
+      }
+    }
+
+    .hint-area {
+      margin-top: 12px;
+    }
+
+    .hint-btn {
+      border: 0;
+      background: transparent;
+      color: var(--link);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .hint-btn:hover {
+      text-decoration: underline;
+    }
+
+    .hint-box {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .solution-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.85;
+      overflow-x: auto;
+    }
+
+    .solution-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    /* Results Card */
+    .results-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .results-layout {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-svg {
+      width: 118px;
+      height: 118px;
+      transform: rotate(-90deg);
+    }
+
+    .score-ring-progress {
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-score {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-pct {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .results-body {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .results-body {
+        text-align: right;
+      }
+    }
+
+    .results-body h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .results-sub {
+      margin: 4px 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .mini-stat {
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .mini-stat .mlabel {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .mini-stat .mval {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-success { color: var(--success); }
+    .c-error { color: var(--error); }
+    .c-warning { color: var(--warning); }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .actions-row {
+        justify-content: flex-start;
+      }
+    }
+
+    .copy-msg {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    .single-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .warning-card {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+    }
+
+    /* Deterministic RTL Arabic Math Typography */
+    .math-rtl {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.14em;
+      font-weight: 700;
+      white-space: nowrap;
+      line-height: 1.25;
+      vertical-align: middle;
+    }
+
+    .neg {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: baseline;
+      white-space: nowrap;
+      gap: 0.04em;
+    }
+
+    .frac {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.16em;
+      line-height: 1.2;
+      font-size: 0.96em;
+    }
+
+    .frac .f-num {
+      display: block;
+      padding: 0 0.38em 0.18em;
+      border-bottom: 1.7px solid currentColor;
+      min-width: 1.65em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .frac .f-den {
+      display: block;
+      padding: 0.16em 0.38em 0;
+      min-width: 1.65em;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .eq-op {
+      display: inline-block;
+      margin: 0 0.2em;
+      font-weight: 700;
+    }
+
+    .comma {
+      display: inline-block;
+      margin: 0 0.12em;
+    }
+
+    .vec {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      vertical-align: middle;
+      padding-top: 0.42em;
+      margin: 0 0.06em;
+    }
+
+    .vec::before {
+      content: "";
+      position: absolute;
+      top: 0.05em;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.05em;
+      height: 0.38em;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8'%3E%3Cpath d='M21 4 H3 M7 1 L2 4 L7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 8'%3E%3Cpath d='M21 4 H3 M7 1 L2 4 L7 7' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+
+    .sqrt {
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.1em;
+    }
+
+    .sqrt-hook {
+      width: 13px;
+      height: auto;
+      min-height: 1.75em;
+      flex-shrink: 0;
+      margin-left: -1px;
+    }
+
+    .sqrt-body {
+      border-top: 1.8px solid currentColor;
+      padding: 0.2em 0.28em 0.05em 0.32em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.14em;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+
+    .math-sup {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: super;
+    }
+
+    .math-sub {
+      font-size: 0.72em;
+      line-height: 0;
+      vertical-align: sub;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      .card, .question-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header Card -->
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="tag">الهندسة الفراغية</span>
+            <span>صفحة ١٤٦</span>
+          </div>
+          <h1>اختبار إلكتروني: معادلة المستقيم في الفراغ</h1>
+          <p class="subtitle">اختر الإجابة الصحيحة لكل سؤال من الأسئلة الثمانية التالية.</p>
+        </div>
+
+        <div class="stats-pair no-print">
+          <div class="stat-pill">
+            <div class="label">الوقت</div>
+            <div id="timer-display" class="val">٠٠:٠٠</div>
+          </div>
+          <div class="stat-pill">
+            <div class="label">التقدم</div>
+            <div id="progress-display" class="val">٠ / ٨</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track no-print">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div class="controls-row no-print">
+        <div class="name-field">
+          <label for="student-name">الاسم:</label>
+          <input id="student-name" type="text" placeholder="اكتب اسم الطالب (اختياري)" />
+        </div>
+
+        <button id="toggle-settings-btn" type="button" class="mobile-toggle">خيارات الاختبار ▾</button>
+
+        <div id="controls-group" class="controls-group collapsed-mobile">
+          <div class="segmented" role="group" aria-label="وضع الاختبار">
+            <button type="button" data-mode="exam" class="pill-btn active">وضع الاختبار</button>
+            <button type="button" data-mode="practice" class="pill-btn">وضع التدريب</button>
+          </div>
+          <div class="segmented" role="group" aria-label="طريقة العرض">
+            <button type="button" data-view="all" class="pill-btn active">كل الأسئلة</button>
+            <button type="button" data-view="single" class="pill-btn">سؤال بسؤال</button>
+          </div>
+          <button id="shuffle-btn" type="button" class="btn btn-sm">خلط الاختيارات</button>
+        </div>
+      </div>
+
+      <div class="banner no-print">
+        <span>ℹ️</span>
+        <span id="mode-banner-text"><strong>وضع الاختبار:</strong> أجب عن جميع الأسئلة ثم اضغط «تسليم الاختبار» لعرض الدرجة والحلول النموذجية.</span>
+      </div>
+    </header>
+
+    <!-- Results Card -->
+    <section id="results-section" class="card hidden">
+      <div class="results-layout">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="9"></circle>
+            <circle
+              id="score-ring"
+              class="score-ring-progress"
+              cx="50" cy="50" r="42"
+              fill="none"
+              stroke="var(--primary)"
+              stroke-width="9"
+              stroke-linecap="round"
+              stroke-dasharray="263.89"
+              stroke-dashoffset="263.89"
+            ></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="score-fraction" class="ring-score">٠ / ٨</span>
+            <span id="score-percent" class="ring-pct">٠٪</span>
+          </div>
+        </div>
+
+        <div class="results-body">
+          <h2 id="result-heading">نتيجة الاختبار</h2>
+          <p id="result-subtitle" class="results-sub"></p>
+
+          <div class="stats-grid">
+            <div class="mini-stat">
+              <div class="mlabel">إجابات صحيحة</div>
+              <div id="stat-correct" class="mval c-success">٠</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mlabel">إجابات خاطئة</div>
+              <div id="stat-wrong" class="mval c-error">٠</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mlabel">دون إجابة</div>
+              <div id="stat-skipped" class="mval c-warning">٠</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mlabel">الوقت المستغرق</div>
+              <div id="stat-time" class="mval">٠٠:٠٠</div>
+            </div>
+          </div>
+
+          <div class="actions-row no-print">
+            <button id="review-btn" type="button" class="btn btn-primary btn-sm">مراجعة الحلول النموذجية</button>
+            <button id="copy-report-btn" type="button" class="btn btn-secondary btn-sm">نسخ النتيجة</button>
+            <button id="print-btn" type="button" class="btn btn-sm">طباعة</button>
+            <button id="retry-btn" type="button" class="btn btn-sm">إعادة الاختبار</button>
+          </div>
+          <p id="copy-feedback" class="copy-msg hidden">تم نسخ تقرير النتيجة بنجاح.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigator Strip -->
+    <nav id="question-nav" aria-label="التنقل بين الأسئلة" class="nav-bar no-print">
+      <span class="nav-label">الأسئلة:</span>
+      <div id="nav-chips" class="nav-chips"></div>
+      <span class="nav-label hidden-mobile">اضغط للانتقال</span>
+    </nav>
+
+    <!-- Questions Container -->
+    <main id="questions-container"></main>
+
+    <!-- Single-question Navigation -->
+    <div id="single-nav-footer" class="card single-nav hidden no-print">
+      <button id="prev-q-btn" type="button" class="btn btn-sm">→ السؤال السابق</button>
+      <span id="single-counter" class="nav-label">سؤال ١ من ٨</span>
+      <button id="next-q-btn" type="button" class="btn btn-primary btn-sm">السؤال التالي ←</button>
+    </div>
+
+    <!-- Unanswered Warning -->
+    <div id="unanswered-warning" class="card warning-card hidden no-print">
+      <div>⚠️ لم تُجب عن <strong id="unanswered-count">٠</strong> أسئلة بعد. هل تريد التسليم الآن؟</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="cancel-submit-btn" type="button" class="btn btn-sm">العودة للأسئلة</button>
+        <button id="confirm-submit-btn" type="button" class="btn btn-primary btn-sm">نعم، سلّم الاختبار</button>
+      </div>
+    </div>
+
+    <!-- Submit Bar -->
+    <footer id="submit-bar" class="card submit-bar no-print">
+      <div id="footer-status" class="nav-label">أجبت عن ٠ من ٨ أسئلة</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="reset-btn" type="button" class="btn btn-sm">مسح الإجابات</button>
+        <button id="submit-btn" type="button" class="btn btn-primary">تسليم الاختبار وعرض النتيجة</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    const OPTION_LABELS = ['أ', 'ب', 'ج', 'د'];
+
+    function toAr(val) {
+      return String(val).replace(/\d/g, d => AR_DIGITS[Number(d)]);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return toAr(`${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`);
+    }
+
+    const neg = n => `<span class="neg"><span>−</span><span>${n}</span></span>`;
+    const vec = ch => `<span class="vec">${ch}</span>`;
+    const frac = (num, den) => `<span class="frac"><span class="f-num">${num}</span><span class="f-den">${den}</span></span>`;
+    const eq = () => `<span class="eq-op">=</span>`;
+    const sub = (base, s) => `<span>${base}<sub class="math-sub">${s}</sub></span>`;
+    const sup = (base, p) => `<span>${base}<sup class="math-sup">${p}</sup></span>`;
+    const tuple = (a, b, c) => `<span class="math-rtl"><span>(</span>${a}<span class="comma">،</span>${b}<span class="comma">،</span>${c}<span>)</span></span>`;
+    const sqrt = content => `
+      <span class="sqrt">
+        <svg class="sqrt-hook" viewBox="0 0 13 30" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 1 L4.5 27.5 L9.2 17 L12 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="sqrt-body">${content}</span>
+      </span>`;
+    const lineEq3 = (n1, d1, n2, d2, n3, d3) =>
+      `<span class="math-rtl">${frac(n1, d1)}${eq()}${frac(n2, d2)}${eq()}${frac(n3, d3)}</span>`;
+
+    const ORIGINAL_QUESTIONS = [
+      {
+        id: 1,
+        promptHtml: `معادلة المستقيم المار بالنقطة ${'<span class="math-rtl"><span>أ</span>' + tuple(neg('١'), '٠', '٢') + '</span>'} والمتجه ${'<span class="math-rtl">' + vec('هـ') + eq() + tuple('١', neg('١'), '٣') + '</span>'} متجه اتجاه له هي .....`,
+        options: [
+          { html: lineEq3('س − ١', '٢', 'ص', '١', 'ع − ١', neg('١')), text: '(س − ١)/٢ = ص/١ = (ع − ١)/(−١)', isCorrect: false },
+          { html: lineEq3('س + ١', '١', 'ص', neg('١'), 'ع − ٢', '٣'), text: '(س + ١)/١ = ص/(−١) = (ع − ٢)/٣', isCorrect: true },
+          { html: lineEq3('س − ١', '٣', 'ص', neg('١'), 'ع', '١'), text: '(س − ١)/٣ = ص/(−١) = ع/١', isCorrect: false },
+          { html: lineEq3('س − ١', '١', 'ص − ١', neg('١'), 'ع', '٢'), text: '(س − ١)/١ = (ص − ١)/(−١) = ع/٢', isCorrect: false },
+        ],
+        hint: `الصورة الإحداثية (الكارتيزية): ${lineEq3('س − ' + sub('س', '١'), 'أ', 'ص − ' + sub('ص', '١'), 'ب', 'ع − ' + sub('ع', '١'), 'جـ')}`,
+        solutionHtml: `
+          <div>الصورة الإحداثية لمعادلة المستقيم المار بالنقطة ${tuple(sub('س', '١'), sub('ص', '١'), sub('ع', '١'))} ومتجه اتجاهه ${tuple('أ', 'ب', 'جـ')} هي:</div>
+          <div style="margin:6px 0;">${lineEq3('س − ' + sub('س', '١'), 'أ', 'ص − ' + sub('ص', '١'), 'ب', 'ع − ' + sub('ع', '١'), 'جـ')}</div>
+          <div>بالتعويض عن النقطة ${tuple(neg('١'), '٠', '٢')} ومتجه الاتجاه ${tuple('١', neg('١'), '٣')}:</div>
+          <div style="margin:6px 0;">${lineEq3('س − (' + neg('١') + ')', '١', 'ص − ٠', neg('١'), 'ع − ٢', '٣')} ← <strong>${lineEq3('س + ١', '١', 'ص', neg('١'), 'ع − ٢', '٣')}</strong></div>`
+      },
+      {
+        id: 2,
+        promptHtml: `معادلة المستقيم المار بالنقطتين ${'<span class="math-rtl"><span>أ</span>' + tuple('١', neg('١'), '٢') + '</span>'} ، ${'<span class="math-rtl"><span>ب</span>' + tuple(neg('١'), '٠', '١') + '</span>'} هي ....`,
+        options: [
+          { html: lineEq3('س − ١', '٢', 'ص + ١', neg('١'), 'ع − ٢', neg('١')), text: '(س − ١)/٢ = (ص + ١)/(−١) = (ع − ٢)/(−١)', isCorrect: false },
+          { html: lineEq3('س + ١', neg('٢'), 'ص', '١', 'ع − ١', neg('١')), text: '(س + ١)/(−٢) = ص/١ = (ع − ١)/(−١)', isCorrect: true },
+          { html: lineEq3('س − ٢', '٢', 'ص + ١', '٣', 'ع − ١', '٢'), text: '(س − ٢)/٢ = (ص + ١)/٣ = (ع − ١)/٢', isCorrect: false },
+          { html: lineEq3('س − ١', '١', 'ص + ١', '٣', 'ع − ٢', '١'), text: '(س − ١)/١ = (ص + ١)/٣ = (ع − ٢)/١', isCorrect: false },
+        ],
+        hint: `أوجد متجه الاتجاه أولاً: ${vec('هـ')} = ب − أ، ثم كوّن المعادلة باستخدام أي من النقطتين.`,
+        solutionHtml: `
+          <div>أولاً نوجد متجه الاتجاه: ${'<span class="math-rtl">' + vec('هـ') + eq() + 'ب − أ' + eq() + tuple(neg('١') + ' − ١', '٠ − (' + neg('١') + ')', '١ − ٢') + eq() + tuple(neg('٢'), '١', neg('١')) + '</span>'}</div>
+          <div>وبأخذ النقطة ${'<span class="math-rtl"><span>ب</span>' + tuple(neg('١'), '٠', '١') + '</span>'} نحصل على:</div>
+          <div style="margin:6px 0;"><strong>${lineEq3('س + ١', neg('٢'), 'ص', '١', 'ع − ١', neg('١'))}</strong></div>
+          <div style="font-size:12.5px;color:var(--text-muted);">تحقق بالنقطة ${'<span class="math-rtl"><span>أ</span>' + tuple('١', neg('١'), '٢') + '</span>'}: ${frac('٢', neg('٢'))}${eq()}${frac(neg('١'), '١')}${eq()}${frac('١', neg('١'))}${eq()}${neg('١')} ✓</div>`
+      },
+      {
+        id: 3,
+        promptHtml: `قياس الزاوية بين المستقيمين ${'<span class="math-rtl">' + frac('س − ٣', '٢') + eq() + frac('ع + ١', neg('٢')) + '<span class="comma">،</span><span>ص = ١</span></span>'}  ،  ${lineEq3('س + ١', '١', 'ص − ٢', '٢', 'ع + ١', neg('٢'))} تساوي ...`,
+        options: [
+          { html: `<span class="math-rtl">١٥°</span>`, text: '١٥°', isCorrect: false },
+          { html: `<span class="math-rtl">٣٠°</span>`, text: '٣٠°', isCorrect: false },
+          { html: `<span class="math-rtl">٤٥°</span>`, text: '٤٥°', isCorrect: true },
+          { html: `<span class="math-rtl">٦٠°</span>`, text: '٦٠°', isCorrect: false },
+        ],
+        hint: `انتبه: عندما تكون ص = ١ ثابتة، يكون المركّب الصادي لمتجه اتجاه المستقيم الأول مساوياً للصفر.`,
+        solutionHtml: `
+          <div>متجه اتجاه المستقيم الأول (بما أن ص = ١ ثابتة): ${'<span class="math-rtl">' + sub(vec('هـ'), '١') + eq() + tuple('٢', '٠', neg('٢')) + '</span>'}</div>
+          <div>متجه اتجاه المستقيم الثاني: ${'<span class="math-rtl">' + sub(vec('هـ'), '٢') + eq() + tuple('١', '٢', neg('٢')) + '</span>'}</div>
+          <div style="margin:6px 0;">${'<span class="math-rtl"><span>جتا θ</span>' + eq() + frac('|٢×١ + ٠×٢ + (' + neg('٢') + ')×(' + neg('٢') + ')|', sqrt('٤ + ٠ + ٤') + ' × ' + sqrt('١ + ٤ + ٤')) + eq() + frac('٦', '٢' + sqrt('٢') + ' × ٣') + eq() + frac('١', sqrt('٢')) + '</span>'}</div>
+          <div>إذن قياس الزاوية الحادة بين المستقيمين: <strong>θ = ٤٥°</strong>.</div>`
+      },
+      {
+        id: 4,
+        promptHtml: `إذا كان المستقيمان ${sub('ل', '١')} : ${lineEq3('س', '٢', 'ص − ١', neg('١'), 'ع − ٢', 'م')} ، ${sub('ل', '٢')} : ${lineEq3('س − ١', 'م', 'ص − ٢', '١', 'ع', neg('١'))} متعامدين فإن قيمة م = ...`,
+        options: [
+          { html: neg('١'), text: '−١', isCorrect: false },
+          { html: `<span class="math-rtl">٢</span>`, text: '٢', isCorrect: false },
+          { html: `<span class="math-rtl">١</span>`, text: '١', isCorrect: true },
+          { html: neg('٣'), text: '−٣', isCorrect: false },
+        ],
+        hint: `شرط تعامد مستقيمين: حاصل الضرب القياسي لمتجهي اتجاههما يساوي صفراً (${sub(vec('هـ'), '١')} · ${sub(vec('هـ'), '٢')} = ٠).`,
+        solutionHtml: `
+          <div>متجه اتجاه الأول: ${'<span class="math-rtl">' + sub(vec('هـ'), '١') + eq() + tuple('٢', neg('١'), 'م') + '</span>'} ، متجه اتجاه الثاني: ${'<span class="math-rtl">' + sub(vec('هـ'), '٢') + eq() + tuple('م', '١', neg('١')) + '</span>'}</div>
+          <div>بما أن المستقيمين متعامدان فإن حاصل الضرب القياسي = ٠:</div>
+          <div style="margin:6px 0;">${'<span class="math-rtl"><span>٢م + (' + neg('١') + ')(١) + م(' + neg('١') + ') = ٠</span></span>'} ← ${'<span class="math-rtl"><span>م − ١ = ٠</span></span>'} ← <strong>${'<span class="math-rtl"><span>م = ١</span></span>'}</strong></div>`
+      },
+      {
+        id: 5,
+        promptHtml: `إذا كان المستقيمان ${sub('ل', '١')} : س = ٢ك − ١ ، ص = ك + ١ ، ع = ك − ١ ، ${sub('ل', '٢')} : س = أ ك − ١ ، ص = ٢ك + ١ ، ع = ب ك − ٢ متوازيين فإن أ + ب = ....`,
+        note: `ملاحظة: في الورقة المطبوعة الأصلية تكرر الاختيار (−٢) مرتين، فتم تعديل الاختيار المكرر الأخير إلى (٢).`,
+        options: [
+          { html: `<span class="math-rtl">٤</span>`, text: '٤', isCorrect: false },
+          { html: neg('٢'), text: '−٢', isCorrect: false },
+          { html: `<span class="math-rtl">٦</span>`, text: '٦', isCorrect: true },
+          { html: `<span class="math-rtl">٢</span>`, text: '٢', isCorrect: false },
+        ],
+        hint: `استخرج معاملات البارامتر (ك) لكل مستقيم؛ وفي التوازي تكون النسب بين المركبات المتناظرة متساوية.`,
+        solutionHtml: `
+          <div>متجه اتجاه الأول: ${'<span class="math-rtl">' + sub(vec('هـ'), '١') + eq() + tuple('٢', '١', '١') + '</span>'} ، متجه اتجاه الثاني: ${'<span class="math-rtl">' + sub(vec('هـ'), '٢') + eq() + tuple('أ', '٢', 'ب') + '</span>'}</div>
+          <div>بما أن المستقيمين متوازيان: ${'<span class="math-rtl">' + frac('أ', '٢') + eq() + frac('٢', '١') + eq() + frac('ب', '١') + '</span>'}</div>
+          <div>من التناسب: أ = ٤ ، ب = ٢ ← <strong>أ + ب = ٤ + ٢ = ٦</strong>.</div>`
+      },
+      {
+        id: 6,
+        promptHtml: `البعد بين النقطة ${tuple('أ', 'ب', 'جـ')} ومحور س يساوي .....`,
+        options: [
+          { html: sqrt(sup('أ', '٢') + ' + ' + sup('جـ', '٢')), text: '√(أ² + جـ²)', isCorrect: false },
+          { html: sqrt(sup('ب', '٢') + ' + ' + sup('جـ', '٢')), text: '√(ب² + جـ²)', isCorrect: true },
+          { html: sqrt(sup('أ', '٢') + ' + ' + sup('ب', '٢')), text: '√(أ² + ب²)', isCorrect: false },
+          { html: sqrt(sup('أ', '٢') + ' − ' + sup('جـ', '٢')), text: '√(أ² − جـ²)', isCorrect: false },
+        ],
+        hint: `مسقط النقطة (أ ، ب ، جـ) على محور س هو (أ ، ٠ ، ٠). احسب البعد بين النقطتين.`,
+        solutionHtml: `
+          <div>أقرب نقطة على محور س إلى النقطة ${tuple('أ', 'ب', 'جـ')} هي مسقطها ${tuple('أ', '٠', '٠')}.</div>
+          <div style="margin:6px 0;">البعد = ${sqrt('(أ − أ)' + sup('', '٢') + ' + ' + sup('ب', '٢') + ' + ' + sup('جـ', '٢'))} ${eq()} <strong>${sqrt(sup('ب', '٢') + ' + ' + sup('جـ', '٢'))}</strong></div>`
+      },
+      {
+        id: 7,
+        promptHtml: `معادلة محور س في الفراغ هي ...`,
+        options: [
+          { html: `<span class="math-rtl"><span>ص = ٠</span><span class="comma">،</span><span>ع = ٠</span></span>`, text: 'ص = ٠ ، ع = ٠', isCorrect: true },
+          { html: `<span class="math-rtl"><span>س = ٠</span><span class="comma">،</span><span>ص = ٠</span></span>`, text: 'س = ٠ ، ص = ٠', isCorrect: false },
+          { html: `<span class="math-rtl"><span>س = ٠</span></span>`, text: 'س = ٠', isCorrect: false },
+          { html: `<span class="math-rtl"><span>س = ٠</span><span class="comma">،</span><span>ع = ٠</span></span>`, text: 'س = ٠ ، ع = ٠', isCorrect: false },
+        ],
+        hint: `ما الإحداثيان اللذان ينعدمان دائماً لأي نقطة تقع على محور السينات؟`,
+        solutionHtml: `
+          <div>أي نقطة تقع على محور س في الفراغ الثلاثي الأبعاد تكون على الصورة ${tuple('س', '٠', '٠')}.</div>
+          <div>لذلك فإن معادلة محور س هي: <strong>ص = ٠ ، ع = ٠</strong>.</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">(بينما س = ٠ بمفردها هي معادلة المستوى ص ع).</div>`
+      },
+      {
+        id: 8,
+        promptHtml: `معادلة المستقيم المار بالنقطتين ${tuple('٢', neg('١'), '٣')} ، ${tuple('٠', '٣', '١')} هي .....`,
+        options: [
+          { html: `<span class="math-rtl">${vec('ر')}${eq()}${tuple('٢', neg('١'), '٣')}<span>+ ك</span>${tuple('٢', neg('٤'), '٢')}</span>`, text: 'ر⃗ = (٢ ، −١ ، ٣) + ك(٢ ، −٤ ، ٢)', isCorrect: true },
+          { html: `<span class="math-rtl">${vec('ر')}${eq()}${tuple('٢', neg('٤'), '٢')}<span>+ ك</span>${tuple('٢', neg('١'), '٣')}</span>`, text: 'ر⃗ = (٢ ، −٤ ، ٢) + ك(٢ ، −١ ، ٣)', isCorrect: false },
+          { html: `<span class="math-rtl"><span>ر</span>${eq()}${tuple('٢', neg('١'), '٣')}<span>+ ك</span>${tuple('٢', '٢', '٤')}</span>`, text: 'ر = (٢ ، −١ ، ٣) + ك(٢ ، ٢ ، ٤)', isCorrect: false },
+          { html: `<span class="math-rtl"><span>ر ·</span>${tuple('٢', neg('٤'), '٢')}<span>= ٠</span></span>`, text: 'ر · (٢ ، −٤ ، ٢) = ٠', isCorrect: false },
+        ],
+        hint: `الصورة المتجهة للمستقيم: ${vec('ر')} = نقطة على المستقيم + ك × متجه الاتجاه (الفرق بين النقطتين).`,
+        solutionHtml: `
+          <div>نوجد متجه الاتجاه: ${'<span class="math-rtl">' + vec('هـ') + eq() + tuple('٢', neg('١'), '٣') + ' − ' + tuple('٠', '٣', '١') + eq() + tuple('٢', neg('٤'), '٢') + '</span>'}</div>
+          <div>وباستخدام النقطة ${tuple('٢', neg('١'), '٣')} تكون المعادلة المتجهة:</div>
+          <div style="margin:6px 0;"><strong>${'<span class="math-rtl">' + vec('ر') + eq() + tuple('٢', neg('١'), '٣') + '<span>+ ك</span>' + tuple('٢', neg('٤'), '٢') + '</span>'}</strong></div>
+          <div style="font-size:12.5px;color:var(--text-muted);">تحقق: عند ك = ٠ نحصل على ${tuple('٢', neg('١'), '٣')}، وعند ك = ${neg('١')} نحصل على ${tuple('٠', '٣', '١')} ✓</div>`
+      },
+    ];
+
+    const state = {
+      questions: ORIGINAL_QUESTIONS.map(q => ({ ...q, options: q.options.map(o => ({ ...o })) })),
+      answers: {},
+      openHints: {},
+      mode: 'exam',
+      view: 'all',
+      currentIndex: 0,
+      submitted: false,
+      elapsedSeconds: 0,
+      timerId: null,
+    };
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const timerDisplay = document.getElementById('timer-display');
+    const progressDisplay = document.getElementById('progress-display');
+    const progressBar = document.getElementById('progress-bar');
+    const footerStatus = document.getElementById('footer-status');
+    const navChips = document.getElementById('nav-chips');
+    const questionsContainer = document.getElementById('questions-container');
+    const singleNavFooter = document.getElementById('single-nav-footer');
+    const prevQBtn = document.getElementById('prev-q-btn');
+    const nextQBtn = document.getElementById('next-q-btn');
+    const singleCounter = document.getElementById('single-counter');
+    const submitBar = document.getElementById('submit-bar');
+    const submitBtn = document.getElementById('submit-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const unansweredWarning = document.getElementById('unanswered-warning');
+    const unansweredCount = document.getElementById('unanswered-count');
+    const cancelSubmitBtn = document.getElementById('cancel-submit-btn');
+    const confirmSubmitBtn = document.getElementById('confirm-submit-btn');
+    const resultsSection = document.getElementById('results-section');
+    const modeBannerText = document.getElementById('mode-banner-text');
+    const shuffleBtn = document.getElementById('shuffle-btn');
+    const studentNameInput = document.getElementById('student-name');
+    const toggleSettingsBtn = document.getElementById('toggle-settings-btn');
+    const controlsGroup = document.getElementById('controls-group');
+
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        if (!state.submitted) {
+          state.elapsedSeconds += 1;
+          timerDisplay.textContent = formatTime(state.elapsedSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function getAnsweredCount() {
+      return Object.keys(state.answers).length;
+    }
+
+    function getScoreStats() {
+      let correct = 0, wrong = 0, skipped = 0;
+      state.questions.forEach(q => {
+        const chosen = state.answers[q.id];
+        if (chosen === undefined) skipped++;
+        else if (q.options[chosen] && q.options[chosen].isCorrect) correct++;
+        else wrong++;
+      });
+      return { correct, wrong, skipped, total: state.questions.length };
+    }
+
+    function updateMeta() {
+      const answered = getAnsweredCount();
+      const total = state.questions.length;
+      progressDisplay.textContent = `${toAr(answered)} / ${toAr(total)}`;
+      progressBar.style.width = `${Math.round((answered / total) * 100)}%`;
+      footerStatus.textContent = `أجبت عن ${toAr(answered)} من ${toAr(total)} أسئلة`;
+      timerDisplay.textContent = formatTime(state.elapsedSeconds);
+
+      modeBannerText.innerHTML = state.mode === 'exam'
+        ? `<strong>وضع الاختبار:</strong> أجب عن جميع الأسئلة ثم اضغط «تسليم الاختبار» لعرض الدرجة والحلول النموذجية.`
+        : `<strong>وضع التدريب:</strong> يظهر لك التصحيح الفوري والشرح النموذجي بمجرد اختيار الإجابة، مع إمكانية عرض تلميح.`;
+    }
+
+    function renderNavChips() {
+      navChips.innerHTML = '';
+      state.questions.forEach((q, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.textContent = toAr(idx + 1);
+        chip.className = 'nav-chip';
+        const chosen = state.answers[q.id];
+        const showFeedback = state.submitted || (state.mode === 'practice' && chosen !== undefined);
+
+        if (showFeedback && chosen !== undefined) {
+          chip.classList.add(q.options[chosen].isCorrect ? 'correct' : 'wrong');
+        } else if (chosen !== undefined) {
+          chip.classList.add('answered');
+        }
+
+        if (state.view === 'single' && idx === state.currentIndex) {
+          chip.classList.add('current');
+        }
+
+        chip.addEventListener('click', () => {
+          if (state.view === 'single') {
+            state.currentIndex = idx;
+            renderQuestions();
+            renderNavChips();
+          } else {
+            const el = document.getElementById(`question-card-${q.id}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+        navChips.appendChild(chip);
+      });
+    }
+
+    function renderQuestions() {
+      questionsContainer.innerHTML = '';
+      const list = state.view === 'single' ? [state.questions[state.currentIndex]] : state.questions;
+
+      list.forEach(q => {
+        const displayIdx = state.questions.indexOf(q);
+        const chosen = state.answers[q.id];
+        const isGraded = state.submitted || (state.mode === 'practice' && chosen !== undefined);
+        const isCorrectAnswer = chosen !== undefined && q.options[chosen].isCorrect;
+
+        const card = document.createElement('article');
+        card.id = `question-card-${q.id}`;
+        card.className = 'question-card';
+
+        const header = document.createElement('div');
+        header.className = 'q-header';
+
+        const num = document.createElement('span');
+        num.className = 'q-num';
+        num.textContent = toAr(displayIdx + 1);
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'q-title-wrap';
+        const title = document.createElement('h2');
+        title.className = 'q-title';
+        title.innerHTML = q.promptHtml;
+        titleWrap.appendChild(title);
+
+        if (q.note) {
+          const note = document.createElement('p');
+          note.className = 'q-note';
+          note.textContent = q.note;
+          titleWrap.appendChild(note);
+        }
+
+        header.appendChild(num);
+        header.appendChild(titleWrap);
+
+        if (isGraded) {
+          const badge = document.createElement('span');
+          if (chosen === undefined) {
+            badge.className = 'q-status skipped';
+            badge.textContent = 'دون إجابة';
+          } else if (isCorrectAnswer) {
+            badge.className = 'q-status correct';
+            badge.textContent = 'صحيحة ✓';
+          } else {
+            badge.className = 'q-status wrong';
+            badge.textContent = 'خاطئة ✕';
+          }
+          header.appendChild(badge);
+        }
+
+        card.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = state.submitted;
+          btn.className = 'option-card';
+
+          const letter = document.createElement('span');
+          letter.className = 'opt-letter';
+          letter.textContent = OPTION_LABELS[optIdx];
+
+          const content = document.createElement('span');
+          content.className = 'opt-content';
+          content.innerHTML = opt.html;
+
+          const isSelected = chosen === optIdx;
+          if (isGraded) {
+            if (opt.isCorrect) {
+              btn.classList.add('is-correct');
+              letter.textContent = '✓';
+            } else if (isSelected) {
+              btn.classList.add('is-wrong');
+              letter.textContent = '✕';
+            }
+          } else if (isSelected) {
+            btn.classList.add('is-selected');
+          }
+
+          btn.appendChild(letter);
+          btn.appendChild(content);
+
+          btn.addEventListener('click', () => {
+            if (state.submitted) return;
+            state.answers[q.id] = optIdx;
+            unansweredWarning.classList.add('hidden');
+            renderQuestions();
+            renderNavChips();
+            updateMeta();
+          });
+
+          grid.appendChild(btn);
+        });
+
+        card.appendChild(grid);
+
+        if (state.mode === 'practice' && !isGraded && q.hint) {
+          const hintArea = document.createElement('div');
+          hintArea.className = 'hint-area no-print';
+          const hintBtn = document.createElement('button');
+          hintBtn.type = 'button';
+          hintBtn.className = 'hint-btn';
+          hintBtn.textContent = state.openHints[q.id] ? 'إخفاء التلميح' : 'إظهار تلميح 💡';
+          hintBtn.addEventListener('click', () => {
+            state.openHints[q.id] = !state.openHints[q.id];
+            renderQuestions();
+          });
+          hintArea.appendChild(hintBtn);
+
+          if (state.openHints[q.id]) {
+            const box = document.createElement('div');
+            box.className = 'hint-box';
+            box.innerHTML = q.hint;
+            hintArea.appendChild(box);
+          }
+          card.appendChild(hintArea);
+        }
+
+        if (isGraded) {
+          const sol = document.createElement('div');
+          sol.className = 'solution-box';
+          sol.innerHTML = `<div class="solution-title">خطوات الحل النموذجي:</div><div>${q.solutionHtml}</div>`;
+          card.appendChild(sol);
+        }
+
+        questionsContainer.appendChild(card);
+      });
+
+      if (state.view === 'single') {
+        singleNavFooter.classList.remove('hidden');
+        singleCounter.textContent = `سؤال ${toAr(state.currentIndex + 1)} من ${toAr(state.questions.length)}`;
+        prevQBtn.disabled = state.currentIndex === 0;
+        nextQBtn.disabled = state.currentIndex === state.questions.length - 1;
+      } else {
+        singleNavFooter.classList.add('hidden');
+      }
+    }
+
+    function showResults() {
+      state.submitted = true;
+      stopTimer();
+      unansweredWarning.classList.add('hidden');
+      submitBar.classList.add('hidden');
+
+      const { correct, wrong, skipped, total } = getScoreStats();
+      const pct = Math.round((correct / total) * 100);
+      const name = studentNameInput.value.trim();
+
+      document.getElementById('score-fraction').textContent = `${toAr(correct)} / ${toAr(total)}`;
+      document.getElementById('score-percent').textContent = `${toAr(pct)}٪`;
+      document.getElementById('stat-correct').textContent = toAr(correct);
+      document.getElementById('stat-wrong').textContent = toAr(wrong);
+      document.getElementById('stat-skipped').textContent = toAr(skipped);
+      document.getElementById('stat-time').textContent = formatTime(state.elapsedSeconds);
+
+      let gradeText = '';
+      let ringColor = 'var(--primary)';
+      if (pct >= 88) {
+        gradeText = 'ممتاز! أداء رائع في الهندسة الفراغية';
+        ringColor = 'var(--success)';
+      } else if (pct >= 75) {
+        gradeText = 'جيد جداً! استمر في التفوق';
+        ringColor = 'var(--success)';
+      } else if (pct >= 50) {
+        gradeText = 'جيد، راجع الحلول النموذجية لتعزيز فهمك';
+        ringColor = 'var(--warning)';
+      } else {
+        gradeText = 'تحتاج إلى مراجعة إضافية للدرس';
+        ringColor = 'var(--error)';
+      }
+
+      document.getElementById('result-heading').textContent = name ? `أحسنت يا ${name}!` : 'نتيجة الاختبار';
+      document.getElementById('result-subtitle').textContent = gradeText;
+
+      const ring = document.getElementById('score-ring');
+      ring.style.stroke = ringColor;
+      resultsSection.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        ring.style.strokeDashoffset = String(263.89 * (1 - correct / total));
+      });
+
+      renderQuestions();
+      renderNavChips();
+      updateMeta();
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function attemptSubmit() {
+      if (state.submitted) return;
+      const missing = state.questions.length - getAnsweredCount();
+      if (missing > 0) {
+        unansweredCount.textContent = toAr(missing);
+        unansweredWarning.classList.remove('hidden');
+        unansweredWarning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        showResults();
+      }
+    }
+
+    function resetQuiz({ shuffle = false } = {}) {
+      state.answers = {};
+      state.openHints = {};
+      state.submitted = false;
+      state.currentIndex = 0;
+      state.elapsedSeconds = 0;
+
+      if (shuffle) {
+        state.questions = state.questions.map(q => ({ ...q, options: shuffleArray(q.options) }));
+      }
+
+      resultsSection.classList.add('hidden');
+      unansweredWarning.classList.add('hidden');
+      submitBar.classList.remove('hidden');
+      document.getElementById('copy-feedback').classList.add('hidden');
+      document.getElementById('score-ring').style.strokeDashoffset = '263.89';
+
+      startTimer();
+      renderQuestions();
+      renderNavChips();
+      updateMeta();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        renderQuestions();
+        renderNavChips();
+        updateMeta();
+      });
+    });
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.view = btn.dataset.view;
+        renderQuestions();
+        renderNavChips();
+      });
+    });
+
+    toggleSettingsBtn.addEventListener('click', () => {
+      const collapsed = controlsGroup.classList.toggle('collapsed-mobile');
+      toggleSettingsBtn.textContent = collapsed ? 'خيارات الاختبار ▾' : 'إخفاء الخيارات ▴';
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      state.questions = state.questions.map(q => {
+        const chosenOpt = state.answers[q.id] !== undefined ? q.options[state.answers[q.id]] : null;
+        const newOptions = shuffleArray(q.options);
+        if (chosenOpt) state.answers[q.id] = newOptions.indexOf(chosenOpt);
+        return { ...q, options: newOptions };
+      });
+      renderQuestions();
+      renderNavChips();
+    });
+
+    prevQBtn.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderQuestions();
+        renderNavChips();
+      }
+    });
+
+    nextQBtn.addEventListener('click', () => {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestions();
+        renderNavChips();
+      }
+    });
+
+    submitBtn.addEventListener('click', attemptSubmit);
+    cancelSubmitBtn.addEventListener('click', () => unansweredWarning.classList.add('hidden'));
+    confirmSubmitBtn.addEventListener('click', showResults);
+    resetBtn.addEventListener('click', () => resetQuiz({ shuffle: false }));
+    document.getElementById('retry-btn').addEventListener('click', () => resetQuiz({ shuffle: true }));
+
+    document.getElementById('review-btn').addEventListener('click', () => {
+      if (state.view === 'single') {
+        state.currentIndex = 0;
+        renderQuestions();
+        renderNavChips();
+      }
+      questionsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    document.getElementById('copy-report-btn').addEventListener('click', async () => {
+      const { correct, wrong, skipped, total } = getScoreStats();
+      const pct = Math.round((correct / total) * 100);
+      const name = studentNameInput.value.trim() || 'غير محدد';
+      const text = [
+        '📊 نتيجة اختبار الهندسة الفراغية (معادلة المستقيم في الفراغ - ص ١٤٦)',
+        `👤 الاسم: ${name}`,
+        `🏆 الدرجة: ${toAr(correct)} / ${toAr(total)} (${toAr(pct)}٪)`,
+        `✅ صحيحة: ${toAr(correct)} | ❌ خاطئة: ${toAr(wrong)} | ⚪ دون إجابة: ${toAr(skipped)}`,
+        `⏱ الوقت المستغرق: ${formatTime(state.elapsedSeconds)}`,
+      ].join('\n');
+      const fb = document.getElementById('copy-feedback');
+      try {
+        await navigator.clipboard.writeText(text);
+        fb.textContent = 'تم نسخ تقرير النتيجة بنجاح.';
+      } catch {
+        fb.textContent = 'تعذر النسخ التلقائي — يمكنك استخدام زر الطباعة.';
+      }
+      fb.classList.remove('hidden');
+    });
+
+    startTimer();
+    renderQuestions();
+    renderNavChips();
+    updateMeta();
+  </script>
+</body>
+</html>
